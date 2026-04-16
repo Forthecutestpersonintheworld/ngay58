@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>đi ngủ mau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scene" aria-live="polite">
+    <div class="sky-glow sky-glow-left"></div>
+    <div class="sky-glow sky-glow-right"></div>
+    <div class="stars stars-small"></div>
+    <div class="stars stars-medium"></div>
+    <div class="stars stars-large"></div>
+    <div class="shooting-star"></div>
+
+    <button class="experience" type="button" aria-label="Chạm để hiện lời nhắn và phát nhạc">
+      <span class="ambient-ring"></span>
+      <span class="message-wrap">
+        <span class="message-line" id="messageLine1"></span>
+        <span class="message-line" id="messageLine2"></span>
+        <span class="caret" aria-hidden="true"></span>
+      </span>
+      <span class="prompt" id="prompt">chạm vào màn hình</span>
+      <span class="status" id="status">❤️</span>
+    </button>
+
+    <audio id="bgm" preload="auto" loop>
+      <source src="song.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

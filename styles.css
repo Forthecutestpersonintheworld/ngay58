@@ -1,0 +1,418 @@
+:root {
+  --bg-top: #081126;
+  --bg-mid: #17224d;
+  --bg-bottom: #311d53;
+  --text-main: #fff6fc;
+  --text-soft: rgba(255, 244, 252, 0.78);
+  --text-dim: rgba(246, 239, 255, 0.56);
+  --glow-blue: rgba(103, 121, 255, 0.26);
+  --glow-pink: rgba(255, 185, 235, 0.18);
+  --ring: rgba(255, 214, 246, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124, 132, 255, 0.2), transparent 28%),
+    radial-gradient(circle at 82% 18%, rgba(255, 190, 235, 0.12), transparent 24%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+  color: var(--text-main);
+}
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.scene::before,
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  background:
+    radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 100%);
+  background-size: 180px 180px;
+  opacity: 0.18;
+  animation: drift 22s linear infinite alternate;
+  pointer-events: none;
+}
+
+.scene::after {
+  background-size: 240px 240px;
+  opacity: 0.1;
+  animation-duration: 30s;
+  animation-direction: alternate-reverse;
+}
+
+.sky-glow {
+  position: absolute;
+  width: 50vmax;
+  height: 50vmax;
+  border-radius: 50%;
+  filter: blur(24px);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sky-glow-left {
+  top: -10vmax;
+  left: -14vmax;
+  background: radial-gradient(circle, var(--glow-blue), transparent 65%);
+  animation: floatGlow 16s ease-in-out infinite alternate;
+}
+
+.sky-glow-right {
+  right: -12vmax;
+  bottom: -14vmax;
+  background: radial-gradient(circle, var(--glow-pink), transparent 62%);
+  animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+}
+
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stars-small {
+  background-image:
+    radial-gradient(circle at 8% 14%, rgba(255,255,255,0.85) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 18% 66%, rgba(220,233,255,0.72) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 25% 38%, rgba(255,241,252,0.84) 0 1px, transparent 1.2px),
+    radial-gradient(circle at 34% 78%, rgba(220,233,255,0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 48% 18%, rgba(255,255,255,0.9) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 57% 52%, rgba(234,237,255,0.78) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 69% 22%, rgba(255,240,253,0.8) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 76% 72%, rgba(225,240,255,0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 88% 32%, rgba(255,255,255,0.86) 0 1px, transparent 1.4px),
+    radial-gradient(circle at 92% 60%, rgba(255,244,252,0.72) 0 1px, transparent 1.4px);
+  animation:
+    twinkleA 6s ease-in-out infinite alternate,
+    starDriftA 32s ease-in-out infinite alternate;
+}
+
+.stars-medium {
+  background-image:
+    radial-gradient(circle at 14% 25%, rgba(225, 236, 255, 0.85) 0 1.6px, transparent 2.4px),
+    radial-gradient(circle at 28% 56%, rgba(225, 236, 255, 0.85) 0 1.4px, transparent 2.6px),
+    radial-gradient(circle at 44% 30%, rgba(255, 243, 253, 0.95) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 60% 14%, rgba(225, 236, 255, 0.85) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 71% 63%, rgba(255, 243, 253, 0.95) 0 1.8px, transparent 2.8px),
+    radial-gradient(circle at 83% 41%, rgba(225, 236, 255, 0.85) 0 1.5px, transparent 2.5px);
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+  animation:
+    twinkleB 8s ease-in-out infinite,
+    starDriftB 40s ease-in-out infinite alternate;
+}
+
+.stars-large {
+  background-image:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,0.96) 0 2.3px, transparent 3.6px),
+    radial-gradient(circle at 66% 26%, rgba(255,244,252,0.96) 0 2.6px, transparent 4px),
+    radial-gradient(circle at 78% 68%, rgba(225,240,255,0.94) 0 2.4px, transparent 3.8px);
+  filter: blur(0.2px) drop-shadow(0 0 14px rgba(255, 255, 255, 0.36));
+  animation:
+    twinkleC 10s ease-in-out infinite,
+    starDriftC 48s ease-in-out infinite alternate;
+}
+
+.shooting-star {
+  position: absolute;
+  top: 18%;
+  left: -20%;
+  width: 22rem;
+  height: 2px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  transform: rotate(18deg);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.55));
+  animation: shooting 14s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.experience {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.experience:focus-visible {
+  outline: 2px solid rgba(255, 233, 248, 0.9);
+  outline-offset: -1rem;
+}
+
+.ambient-ring {
+  position: absolute;
+  width: min(72vw, 40rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ring), transparent 66%);
+  filter: blur(18px);
+  animation: ringBreath 5.5s ease-in-out infinite;
+}
+
+.message-wrap {
+  position: relative;
+  display: grid;
+  gap: 0.1rem;
+  justify-items: center;
+  align-content: center;
+  width: min(92vw, 50rem);
+  min-height: 9.5rem;
+  padding: 1.5rem 1.25rem 2rem;
+  z-index: 1;
+}
+
+.message-line {
+  display: inline-flex;
+  justify-content: center;
+  align-items: baseline;
+  width: max-content;
+  max-width: 100%;
+  min-height: 1.22em;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Dancing Script", "Segoe Script", "Brush Script MT", cursive;
+  font-size: clamp(2.35rem, 5vw, 4.7rem);
+  line-height: 1.04;
+  letter-spacing: 0;
+  color: var(--text-main);
+  text-shadow:
+    0 0 18px rgba(255, 224, 244, 0.16),
+    0 0 34px rgba(179, 193, 255, 0.12);
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0) rotate(0deg);
+  animation: charAppear 360ms ease forwards;
+  animation-delay: calc(var(--char-index, 0) * 0.01s);
+  will-change: transform, opacity;
+}
+
+.char.space {
+  width: 0.32em;
+}
+
+.caret {
+  width: 0.14em;
+  height: clamp(2rem, 4.4vw, 4rem);
+  margin-top: 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 241, 250, 0.92);
+  box-shadow: 0 0 12px rgba(255, 239, 249, 0.48);
+  opacity: 0;
+}
+
+.prompt,
+.status {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 1;
+}
+
+.prompt {
+  bottom: 14vh;
+  font-size: clamp(0.92rem, 1.6vw, 1rem);
+  letter-spacing: 0.16em;
+  text-transform: none;
+  color: var(--text-soft);
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.18);
+  transition: opacity 420ms ease, transform 420ms ease;
+}
+
+.status {
+  bottom: 8vh;
+  max-width: min(90vw, 32rem);
+  font-size: clamp(0.82rem, 1.2vw, 0.95rem);
+  color: var(--text-dim);
+  opacity: 0.88;
+  transition: opacity 420ms ease;
+}
+
+.status code {
+  font-family: Consolas, monospace;
+  color: rgba(255, 241, 250, 0.92);
+}
+
+.experience.is-started .prompt {
+  opacity: 0.12;
+  transform: translateX(-50%) translateY(0.35rem);
+}
+
+.experience.is-started .caret {
+  opacity: 1;
+  animation: blink 0.85s step-end infinite;
+}
+
+.experience.is-written .caret {
+  opacity: 0;
+  animation: none;
+}
+
+.experience.is-written .char {
+  animation:
+    charSettle 360ms ease forwards,
+    charFloat calc(3.8s + (var(--char-speed, 0) * 0.18s)) ease-in-out infinite both;
+  animation-delay:
+    0ms,
+    calc(var(--char-delay, 0) * 0.22s);
+}
+
+@keyframes drift {
+  from { transform: translate3d(-1.5%, 0, 0) scale(1.02); }
+  to { transform: translate3d(1.5%, -1.2%, 0) scale(1.08); }
+}
+
+@keyframes floatGlow {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(2%, -3%, 0) scale(1.08); }
+}
+
+@keyframes twinkleA {
+  0%, 100% { opacity: 0.55; }
+  45% { opacity: 0.92; }
+}
+
+@keyframes twinkleB {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes twinkleC {
+  0%, 100% { opacity: 0.55; }
+  35% { opacity: 1; }
+  70% { opacity: 0.75; }
+}
+
+@keyframes starDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  30% { transform: translate3d(-1.1vw, 1vh, 0) scale(1.02); }
+  65% { transform: translate3d(0.7vw, -0.8vh, 0) scale(1.01); }
+}
+
+@keyframes starDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  35% { transform: translate3d(1.2vw, -1.2vh, 0) scale(1.03); }
+  70% { transform: translate3d(-0.9vw, 0.9vh, 0) scale(1.015); }
+}
+
+@keyframes starDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  25% { transform: translate3d(-0.8vw, -1.4vh, 0) scale(1.035); }
+  60% { transform: translate3d(0.9vw, 1.1vh, 0) scale(1.02); }
+}
+
+@keyframes shooting {
+  0%, 76%, 100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(18deg);
+  }
+  79% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.94;
+    transform: translate3d(130vw, 18vh, 0) rotate(18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(150vw, 24vh, 0) rotate(18deg);
+  }
+}
+
+@keyframes ringBreath {
+  0%, 100% { transform: scale(0.92); opacity: 0.45; }
+  50% { transform: scale(1.05); opacity: 0.75; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes charAppear {
+  from {
+    opacity: 0;
+    transform: translateY(0.22em) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes charSettle {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    transform: translateY(0) rotate(calc(-0.5deg + (var(--char-tilt, 0) * 0.05deg)));
+  }
+}
+
+@keyframes charFloat {
+  0%, 100% {
+    opacity: 1;
+    transform: translateY(0) rotate(calc(-0.8deg - (var(--char-tilt, 0) * 0.14deg)));
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(calc(-0.065em - (var(--char-rise, 0) * 0.006em))) rotate(calc(0.95deg + (var(--char-tilt, 0) * 0.16deg)));
+  }
+}
+
+@media (max-width: 640px) {
+  .message-wrap {
+    width: min(94vw, 24rem);
+    min-height: 8.6rem;
+    padding: 1rem 0.8rem 1.6rem;
+  }
+
+  .message-line {
+    font-size: clamp(2rem, 8.8vw, 3.2rem);
+  }
+
+  .prompt {
+    bottom: 15vh;
+    letter-spacing: 0.12em;
+  }
+
+  .status {
+    bottom: 9vh;
+    width: min(88vw, 26rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
